@@ -1,0 +1,18 @@
+digraph G {
+ graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.85", fontname="Arial", label="Уточнённая ER-диаграмма (нормализованная модель данных)", labelloc=t, fontsize=18];
+ node [shape=record, fontname="Arial", fontsize=9, style=filled, fillcolor="#f8fafc", color="#475569"];
+ edge [fontname="Arial", fontsize=9, color="#334155"];
+ Students [label="{STUDENTS|PK id\llast_name\lfirst_name\lpatronymic\lgroup_name\laddress\lphone\lis_active\l}"];
+ Teachers [label="{TEACHERS|PK id\llast_name\lfirst_name\lpatronymic\ldepartment\lis_active\l}"];
+ Electives [label="{ELECTIVES|PK id\lname\ldescription\lFK teacher_id\lmin_hours\lcapacity\lis_active\l}"];
+ Semesters [label="{SEMESTERS|PK id\lFK elective_id\lsemester_number\lyear\llectures\lpractices\llabs\l}"];
+ Enrollments [label="{ENROLLMENTS|PK, FK student_id\lPK, FK elective_id\lenrolled_at\l}"];
+ Grades [label="{GRADES|PK id\lFK student_id, elective_id\lsemester\lgrade\lgrade_date\l}"];
+ Users [label="{USERS|PK login\lrole\lperson_id\lpassword_hash\l}"];
+ Settings [label="{SETTINGS|PK name\lvalue\l}"];
+ Teachers -> Electives [label="1 : N"];
+ Electives -> Semesters [label="1 : N"];
+ Students -> Enrollments [label="1 : N"];
+ Electives -> Enrollments [label="1 : N"];
+ Enrollments -> Grades [label="1 : N"];
+}

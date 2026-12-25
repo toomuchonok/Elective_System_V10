@@ -1,0 +1,16 @@
+digraph G {
+ graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.7", fontname="Arial", label="Диаграмма последовательности аналитического поиска", labelloc=t, fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#eff6ff", fontname="Arial", fontsize=10]; edge [fontname="Arial", fontsize=9, color="#475569"];
+ user [label="Сотрудник деканата"];
+ ui [label="Окно аналитического поиска\n(Tkinter)"];
+ service [label="analytics.search_students()"];
+ db [shape=cylinder, label="SQLite\nelective_system.db", fillcolor="#ecfdf5"];
+ result [label="Таблица результатов"];
+ user -> ui [label="1. Задаёт поля, операторы и значения"];
+ ui -> service [label="2. Передаёт список критериев и AND/OR"];
+ service -> service [label="3. Проверяет типы и белый список полей"];
+ service -> db [label="4. Выполняет параметризованный SQL-запрос"];
+ db -> service [label="5. Возвращает строки"];
+ service -> ui [label="6. Список найденных студентов"];
+ ui -> result [label="7. Отображает ФИО, группу, часы, оценки"];
+}

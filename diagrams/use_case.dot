@@ -1,0 +1,26 @@
+digraph G {
+ graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.8", fontname="Arial", label="Диаграмма прецедентов системы управления факультативами", labelloc=t, fontsize=18];
+ node [fontname="Arial", fontsize=10]; edge [fontname="Arial", fontsize=9, color="#52606d"];
+ Student [shape=box, style="rounded,filled", fillcolor="#dbeafe", label="Студент"];
+ Teacher [shape=box, style="rounded,filled", fillcolor="#dcfce7", label="Преподаватель"];
+ Dean [shape=box, style="rounded,filled", fillcolor="#ffedd5", label="Сотрудник деканата"];
+ Admin [shape=box, style="rounded,filled", fillcolor="#fee2e2", label="Администратор"];
+ subgraph cluster_system { label="Информационная система"; style="rounded"; color="#64748b";
+  node [shape=ellipse, style=filled, fillcolor="#f8fafc"];
+  login [label="Авторизация"];
+  catalog [label="Просмотр каталога"];
+  enroll [label="Запись / отмена записи"];
+  mygrades [label="Просмотр оценок и часов"];
+  course [label="Создание и редактирование факультатива"];
+  grade [label="Выставление оценок"];
+  people [label="Управление студентами и преподавателями"];
+  reports [label="Формирование отчётов"];
+  search [label="Аналитический поиск по критериям"];
+  users [label="Управление пользователями"];
+  io [label="Импорт / экспорт данных"];
+ }
+ Student -> login; Student -> catalog; Student -> enroll; Student -> mygrades;
+ Teacher -> login; Teacher -> course; Teacher -> grade;
+ Dean -> login; Dean -> people; Dean -> reports; Dean -> search;
+ Admin -> login; Admin -> users; Admin -> io; Admin -> search;
+}

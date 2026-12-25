@@ -1,0 +1,272 @@
+{
+  "students": {
+    "1": {
+      "last_name": "Сидоров",
+      "first_name": "Петр",
+      "patronymic": "Алексеевич",
+      "group": "ИФ-21",
+      "address": "ул. Ленина 10",
+      "phone": "89001112233",
+      "id": 1,
+      "electives": [
+        3
+      ],
+      "is_active": true
+    },
+    "2": {
+      "last_name": "Козлова",
+      "first_name": "Анна",
+      "patronymic": "Дмитриевна",
+      "group": "ИФ-21",
+      "address": "ул. Мира 15",
+      "phone": "89002223344",
+      "id": 2,
+      "electives": [
+        1,
+        2
+      ],
+      "is_active": true
+    },
+    "3": {
+      "last_name": "Смирнов",
+      "first_name": "Олег",
+      "patronymic": "Павлович",
+      "group": "ИФ-22",
+      "address": "ул. Мира 20",
+      "phone": "89003334455",
+      "id": 3,
+      "electives": [
+        2
+      ],
+      "is_active": true
+    },
+    "4": {
+      "last_name": "Новиков",
+      "first_name": "Дмитрий",
+      "patronymic": "Сергеевич",
+      "group": "ИФ-23",
+      "address": "ул. Мира 25",
+      "phone": "89005556677",
+      "id": 4,
+      "electives": [],
+      "is_active": true
+    }
+  },
+  "teachers": {
+    "1": {
+      "last_name": "Иванов",
+      "first_name": "Иван",
+      "patronymic": "Иванович",
+      "department": "Информатики",
+      "id": 1,
+      "electives": [
+        1,
+        2,
+        4
+      ],
+      "is_active": true
+    },
+    "2": {
+      "last_name": "Петрова",
+      "first_name": "Мария",
+      "patronymic": "Сергеевна",
+      "department": "Математики",
+      "id": 2,
+      "electives": [
+        3
+      ],
+      "is_active": true
+    },
+    "3": {
+      "last_name": "Соколов",
+      "first_name": "Андрей",
+      "patronymic": "Викторович",
+      "department": "Радиоэлектроники",
+      "id": 3,
+      "electives": [],
+      "is_active": true
+    }
+  },
+  "electives": {
+    "1": {
+      "id": 1,
+      "name": "Python для анализа данных",
+      "description": "Основы Python",
+      "teacher_id": 1,
+      "min_hours": 30,
+      "capacity": 20,
+      "students": [
+        2
+      ],
+      "is_active": true,
+      "semesters": [
+        {
+          "lectures": 16,
+          "practices": 16,
+          "labs": 8,
+          "year": 2026,
+          "semester_number": 1
+        },
+        {
+          "lectures": 16,
+          "practices": 16,
+          "labs": 8,
+          "year": 2027,
+          "semester_number": 2
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "name": "Машинное обучение",
+      "description": "Основы классификации",
+      "teacher_id": 1,
+      "min_hours": 30,
+      "capacity": 20,
+      "students": [
+        2,
+        3
+      ],
+      "is_active": true,
+      "semesters": [
+        {
+          "lectures": 16,
+          "practices": 16,
+          "labs": 8,
+          "year": 2026,
+          "semester_number": 1
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "name": "Математическая статистика",
+      "description": "Методы статистики",
+      "teacher_id": 2,
+      "min_hours": 20,
+      "capacity": 20,
+      "students": [
+        1
+      ],
+      "is_active": true,
+      "semesters": [
+        {
+          "lectures": 10,
+          "practices": 10,
+          "labs": 5,
+          "year": 2026,
+          "semester_number": 1
+        }
+      ]
+    },
+    "4": {
+      "id": 4,
+      "name": "Тестирование ПО",
+      "description": "Основы тестирования программных систем",
+      "teacher_id": 1,
+      "min_hours": 30,
+      "capacity": 20,
+      "students": [],
+      "is_active": true,
+      "semesters": [
+        {
+          "lectures": 16,
+          "practices": 16,
+          "labs": 8,
+          "year": 2026,
+          "semester_number": 1
+        }
+      ]
+    }
+  },
+  "grades": [
+    {
+      "student_id": 2,
+      "elective_id": 1,
+      "semester": 1,
+      "grade": 5,
+      "date": "2026-12-25"
+    },
+    {
+      "student_id": 3,
+      "elective_id": 2,
+      "semester": 1,
+      "grade": 4,
+      "date": "2026-12-25"
+    },
+    {
+      "student_id": 1,
+      "elective_id": 3,
+      "semester": 1,
+      "grade": 4,
+      "date": "2026-12-25"
+    },
+    {
+      "student_id": 2,
+      "elective_id": 1,
+      "semester": 1,
+      "grade": 4,
+      "date": "2026-12-25"
+    },
+    {
+      "student_id": 2,
+      "elective_id": 1,
+      "semester": 1,
+      "grade": 5,
+      "date": "2026-12-25"
+    }
+  ],
+  "users": {
+    "student1": {
+      "role": "Студент",
+      "person_id": 1,
+      "password_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
+    },
+    "student2": {
+      "role": "Студент",
+      "person_id": 2,
+      "password_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
+    },
+    "student3": {
+      "role": "Студент",
+      "person_id": 3,
+      "password_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
+    },
+    "teacher1": {
+      "role": "Преподаватель",
+      "person_id": 1,
+      "password_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
+    },
+    "teacher2": {
+      "role": "Преподаватель",
+      "person_id": 2,
+      "password_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
+    },
+    "dean": {
+      "role": "Деканат",
+      "person_id": null,
+      "password_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
+    },
+    "admin": {
+      "role": "Администратор",
+      "person_id": null,
+      "password_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
+    },
+    "teacher3": {
+      "role": "Преподаватель",
+      "person_id": 3,
+      "password_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
+    },
+    "student4": {
+      "role": "Студент",
+      "person_id": 4,
+      "password_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
+    }
+  },
+  "next_ids": {
+    "student": 5,
+    "teacher": 4,
+    "elective": 5
+  },
+  "required_hours": 60
+}

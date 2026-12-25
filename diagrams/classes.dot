@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.4", ranksep="0.6", fontname="Arial", label="Уточнённая диаграмма классов и модулей", labelloc=t, fontsize=18];
+ node [shape=record, fontname="Arial", fontsize=9, style=filled, fillcolor="#f8fafc", color="#475569"];
+ edge [fontname="Arial", fontsize=9, color="#475569"];
+ GUI [label="{ElectiveSystemGUI|root\ldb\lrole\lsid\l|login()\lpanel()\lanalytics_search()\l}"];
+ DM [label="{DataManager|data\l|load()\lsave()\lenroll()\lset_grade()\lstudent_hours()\l}"];
+ IO [label="{data_io| |import_json()\lexport_all()\limport_*_csv()\l}"];
+ DB [label="{create_database| |sync_database()\ldatabase_summary()\l}"];
+ AN [label="{analytics|FIELDS\lOPERATORS\l|search_students()\lanalytics_summary()\l}"];
+ CFG [label="{ui_config|COLORS\lFONTS\l|font()\l}"];
+ SQL [shape=cylinder, label="elective_system.db\nSQLite"];
+ JSON [shape=note, label="elective_system_data.json\nсовместимый формат СР4"];
+ GUI -> DM [label="использует"];
+ GUI -> AN [label="вызывает поиск"];
+ GUI -> IO [label="импорт / экспорт"];
+ GUI -> CFG [label="параметры оформления"];
+ DM -> JSON [label="сохраняет"];
+ DM -> DB [label="синхронизирует"];
+ DB -> SQL [label="создаёт / обновляет"];
+ AN -> SQL [label="читает аналитические данные"];
+}
